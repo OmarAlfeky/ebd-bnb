@@ -1,31 +1,20 @@
 import express from "express";
+import listingRoutes from "./routes/listingRoutes.js";
 
 const app = express();
 
-const listings = [
-    { id: 1, title: "Berlin Apartment", pricePerNight: 85 },
-    { id: 2, title: "Beach House", pricePerNight: 140 },
-    { id: 3, title: "Cairo Apartment", pricePerNight: 60 }
-];
+app.use((req, res, next) => {
+    console.log(req.method, req.url);
+    next();
+});
+
+app.use(express.json());
 
 app.get("/", (req, res) => {
     res.send("Welcome to ebd bn'b");
 });
 
-app.get("/api/listings", (req, res) => {
-    res.json(listings);
-});
-
-app.get("/api/listings/:id", (req, res) => {
-    const id = Number(req.params.id);
-    const listing = listings.find(listing => listing.id === id);
-
-    if (!listing) {
-        return res.status(404).json({ error: "Listing not found" });
-    }
-
-    res.json(listing);
-});
+app.use("/api/listings", listingRoutes);
 
 app.listen(3000, () => {
     console.log("Server running on http://localhost:3000");
