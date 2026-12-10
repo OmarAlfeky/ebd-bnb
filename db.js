@@ -1,5 +1,6 @@
-export const listings = [
-    { id: 1, title: "Berlin Apartment", pricePerNight: 85 },
-    { id: 2, title: "Beach House", pricePerNight: 140 },
-    { id: 3, title: "Cairo Apartment", pricePerNight: 60 }
-];
+import mongoose from "mongoose";
+export async function connectDB() {
+  console.log("Connecting to MongoDB...");
+  await mongoose.connect(process.env.MONGODB_URI, { dbName: "ebd-bnb" });
+  console.log("Connected to MongoDB");
+}

@@ -6,12 +6,12 @@ import {
     removeListing
 } from "../models/Listing.js";
 
-export function handleGetAll(req, res) {
-    res.json(getAllListings());
+export async function handleGetAll(req, res) {
+    res.json(await getAllListings());
 }
 
-export function handleGetOne(req, res) {
-    const listing = getListingById(Number(req.params.id));
+export async function handleGetOne(req, res) {
+    const listing = await getListingById(req.params.id);
 
     if (!listing) {
         return res.status(404).json({ error: "Listing not found" });
@@ -20,7 +20,7 @@ export function handleGetOne(req, res) {
     res.json(listing);
 }
 
-export function handleCreate(req, res) {
+export async function handleCreate(req, res) {
     const data = req.body || {};
 
     if (!data.title || !data.pricePerNight) {
@@ -29,10 +29,10 @@ export function handleCreate(req, res) {
         });
     }
 
-    res.status(201).json(addListing(data));
+    res.status(201).json(await addListing(data));
 }
 
-export function handleUpdate(req, res) {
+export async function handleUpdate(req, res) {
     const data = req.body || {};
 
     if (!data.title || !data.pricePerNight) {
@@ -41,7 +41,7 @@ export function handleUpdate(req, res) {
         });
     }
 
-    const listing = updateListing(Number(req.params.id), data);
+    const listing = await updateListing(req.params.id, data);
 
     if (!listing) {
         return res.status(404).json({ error: "Listing not found" });
@@ -50,8 +50,8 @@ export function handleUpdate(req, res) {
     res.json(listing);
 }
 
-export function handleDelete(req, res) {
-    const listing = removeListing(Number(req.params.id));
+export async function handleDelete(req, res) {
+    const listing = await removeListing(req.params.id);
 
     if (!listing) {
         return res.status(404).json({ error: "Listing not found" });

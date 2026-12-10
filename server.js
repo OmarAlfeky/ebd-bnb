@@ -1,4 +1,5 @@
 import express from "express";
+import { connectDB } from "./db.js";
 import listingRoutes from "./routes/listingRoutes.js";
 
 const app = express();
@@ -16,6 +17,7 @@ app.get("/", (req, res) => {
 
 app.use("/api/listings", listingRoutes);
 
+await connectDB();
 app.listen(3000, () => {
     console.log("Server running on http://localhost:3000");
 });
