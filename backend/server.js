@@ -1,3 +1,4 @@
+import cors from "cors";
 import express from "express";
 import { connectDB } from "./db.js";
 import listingRoutes from "./routes/listingRoutes.js";
@@ -10,6 +11,11 @@ app.use((req, res, next) => {
 });
 
 app.use(express.json());
+app.use(cors());
+
+app.get("/api/health", (req, res) => {
+    res.json({ status: "ok" });
+});
 
 app.get("/", (req, res) => {
     res.send("Welcome to ebd bn'b");

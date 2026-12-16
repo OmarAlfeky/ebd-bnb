@@ -19,3 +19,4 @@ a { color: #bd0018; font-weight: 600; text-underline-offset: 3px; }
 .form input { display: block; width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #999; border-radius: 5px; font: inherit; }
 .form button { color: white; background: #ce001a; border: none; font: inherit; }
 button:hover { filter: brightness(.92); }
+.error { border-left: 4px solid #e2001a; color: #a30013; }
