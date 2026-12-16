@@ -1,7 +1,36 @@
+import { useEffect, useState } from "react";
+import { Routes, Route } from "react-router";
 import Header from "./components/Header.jsx";
-import ListingCard from "./components/ListingCard.jsx";
-import listings from "./data/listings.js";
+import HomePage from "./pages/HomePage.jsx";
+import ListingPage from "./pages/ListingPage.jsx";
+import AddListingPage from "./pages/AddListingPage.jsx";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
+import initialListings from "./data/listings.js";
+
 export default function App() {
-  const cards = listings.map((listing) => <ListingCard key={listing._id} listing={listing} />);
-  return <main><Header /><div className="listings">{cards}</div></main>;
+  const [listings, setListings] = useState(initialListings);
+
+  useEffect(() => {
+    document.title = `ebd bn'b (${listings.length} listings)`;
+  }, [listings]);
+
+  function addListing(listing) {
+    setListings(current => [...current, listing]);
+  }
+
+  function deleteListing(id) {
+    setListings(current => current.filter(item => item._id !== id));
+  }
+
+  return (
+    <main>
+      <Header />
+      <Routes>
+        <Route path="/" element={<HomePage listings={listings} onDelete={deleteListing} />} />
+        <Route path="/add" element={<AddListingPage onAdd={addListing} />} />
+        <Route path="/listings/:id" element={<ListingPage listings={listings} />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </main>
+  );
 }
