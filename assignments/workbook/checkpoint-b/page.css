@@ -1,0 +1,81 @@
+body {
+  margin: 0;
+  background-color: #faf8f1;
+  color: #193d36;
+  font-family: system-ui, sans-serif;
+}
+main {
+  max-width: 62rem;
+  margin: 0 auto;
+  padding: clamp(1.25rem, 5vw, 4rem);
+}
+header {
+  border-bottom: 2px solid #193d36;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 750;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+h1 {
+  font: normal clamp(2.5rem, 7vw, 5rem)/1.05 Georgia, serif;
+  letter-spacing: -0.045em;
+  margin: 2rem 0;
+}
+.toolbar, .actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.toolbar {
+  justify-content: space-between;
+  margin: 1.5rem 0;
+}
+#count {
+  margin: 0;
+  font-weight: 600;
+}
+button {
+  background: #193d36;
+  color: white;
+  font: 600 0.95rem system-ui, sans-serif;
+  padding: 0.8rem 1.25rem;
+  border: 0;
+  border-radius: 2rem;
+  cursor: pointer;
+}
+button:hover {
+  background: #285d52;
+}
+button:focus-visible {
+  outline: 3px solid #aa4a07;
+  outline-offset: 3px;
+}
+#list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  padding: 0;
+  list-style: none;
+  gap: 0 1.5rem;
+  counter-reset: product;
+}
+.goods-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.4rem 0;
+  color: #193d36;
+  border-top: 1px solid #c8cfc4;
+  font-size: 1.15rem;
+  counter-increment: product;
+}
+.goods-item::before {
+  content: counter(product, decimal-leading-zero);
+  color: #91410d;
+  font: 0.85rem monospace;
+}

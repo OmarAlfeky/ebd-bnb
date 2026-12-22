@@ -1,51 +1,29 @@
-<!--
-  09-html — your work goes in this file.
-
-  The lesson is example.html:   npm run open 09
-  See your own page with:       npm run open 09 exercise
-  Check your work with:         npm test 09
-
-  Build the page described in README.md. The skeleton below is started for
-  you; every TODO marks something missing. Delete each TODO comment once you
-  have done what it says.
--->
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-    <!-- TODO: give the page the title:  My Campus Store -->
-    <title></title>
-
-    <!-- TODO: link the stylesheet. The file is styles.css, next to this one. -->
+    <title>My Campus Store</title>
+    <link rel="stylesheet" href="styles.css" />
   </head>
-
   <body>
-    <!-- TODO: wrap this heading in a <header> element. -->
-    <h1>My Campus Store</h1>
-
-    <!-- TODO: everything from here to the footer belongs inside a <main>. -->
-
-    <!-- TODO: add an <h2> that says:  Items -->
-
-    <!-- TODO: add a <ul> with exactly three <li> items, one per product.
-         The text of each does not matter — pick any three. -->
-
-    <!-- TODO: add a paragraph containing a <span class="price"> with a price
-         in it, for example:  A pen costs <span class="price">15 EGP</span>. -->
-
-    <!-- TODO: add a link to https://www.giu-uni.de with the text:  GIU -->
-
-    <!-- TODO: add an <img>. It needs a src (any filename) and an alt
-         describing the picture. -->
-
-    <p id="script-check">The script has not run.</p>
-
-    <!-- TODO: add a <footer> with a paragraph inside it. Any text. -->
-
-    <!-- TODO: link the script. The file is app.js, next to this one, and the
-         tag belongs at the very end of the body. -->
+    <header>
+      <h1>My Campus Store</h1>
+    </header>
+    <main>
+      <h2>Items</h2>
+      <ul>
+        <li>Notebook</li>
+        <li>Pen</li>
+        <li>Ruler</li>
+      </ul>
+      <p>A pen costs <span class="price">15 EGP</span>.</p>
+      <img width="180" height="90" alt="Green notebook and a yellow pencil"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 90'%3E%3Crect width='180' height='90' rx='8' fill='%23e4f2eb'/%3E%3Crect x='47' y='11' width='57' height='68' rx='4' fill='%230b6e4f'/%3E%3Cpath d='M57 11v68M66 31h28M66 38h20' stroke='white' stroke-width='2'/%3E%3Cpath d='M116 66V14h10v52' fill='%23efab3d'/%3E%3Cpath d='M116 66h10l-5 11Z' fill='%23313437'/%3E%3C/svg%3E" />
+      <p>Visit <a href="https://www.giu-uni.de">GIU</a> for campus information.</p>
+      <p id="script-check">The script has not run.</p>
+    </main>
+    <footer><p>GIU Campus Store</p></footer>
+    <script src="app.js"></script>
   </body>
 </html>
